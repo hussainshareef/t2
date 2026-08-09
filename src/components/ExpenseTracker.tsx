@@ -1,14 +1,24 @@
 import { useState } from "react";
 import { Transaction, Category, fmt } from "@/lib/expense";
-import { Trash2, Edit2, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
+import { ConfirmDelete } from "@/components/ConfirmDelete";
 
 interface TransactionFormProps {
   categories: Category[];
-  onSubmit: (transaction: Omit<Transaction, "id" | "user_id" | "created_at" | "updated_at">) => Promise<void>;
+  onSubmit: (
+    transaction: Omit<
+      Transaction,
+      "id" | "user_id" | "created_at" | "updated_at"
+    >,
+  ) => Promise<void>;
   loading?: boolean;
 }
 
-export function TransactionForm({ categories, onSubmit, loading }: TransactionFormProps) {
+export function TransactionForm({
+  categories,
+  onSubmit,
+  loading,
+}: TransactionFormProps) {
   const [form, setForm] = useState({
     category_id: categories[0]?.id || "",
     amount: 0,
@@ -42,7 +52,10 @@ export function TransactionForm({ categories, onSubmit, loading }: TransactionFo
   };
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border-2 border-foreground bg-card p-6 shadow-brutal">
+    <form
+      onSubmit={handleSubmit}
+      className="rounded-2xl border-2 border-foreground bg-card p-6 shadow-brutal"
+    >
       <h3 className="mb-6 font-display text-xl font-bold">Add expense</h3>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -71,7 +84,9 @@ export function TransactionForm({ categories, onSubmit, loading }: TransactionFo
             type="number"
             inputMode="decimal"
             value={form.amount || ""}
-            onChange={(e) => setForm({ ...form, amount: Number(e.target.value) })}
+            onChange={(e) =>
+              setForm({ ...form, amount: Number(e.target.value) })
+            }
             placeholder="0"
             className="w-full rounded-lg border-2 border-foreground bg-background px-3 py-2.5 font-mono text-base font-semibold outline-none focus:ring-4 focus:ring-primary/40"
           />
@@ -97,7 +112,9 @@ export function TransactionForm({ categories, onSubmit, loading }: TransactionFo
           <input
             type="date"
             value={form.transaction_date}
-            onChange={(e) => setForm({ ...form, transaction_date: e.target.value })}
+            onChange={(e) =>
+              setForm({ ...form, transaction_date: e.target.value })
+            }
             className="w-full rounded-lg border-2 border-foreground bg-background px-3 py-2.5 font-mono text-sm outline-none focus:ring-4 focus:ring-primary/40"
           />
         </div>
@@ -122,7 +139,12 @@ interface TransactionListProps {
   loading?: boolean;
 }
 
-export function TransactionList({ transactions, categories, onDelete, loading }: TransactionListProps) {
+export function TransactionList({
+  transactions,
+  categories,
+  onDelete,
+  loading,
+}: TransactionListProps) {
   const [deleting, setDeleting] = useState<string | null>(null);
 
   const handleDelete = async (id: string) => {
@@ -138,7 +160,9 @@ export function TransactionList({ transactions, categories, onDelete, loading }:
     return (
       <div className="rounded-2xl border-2 border-dashed border-foreground/30 bg-muted/30 p-10 text-center">
         <h3 className="font-display text-lg font-bold">No expenses yet</h3>
-        <p className="mt-2 text-sm text-muted-foreground">Add your first expense to get started.</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Add your first expense to get started.
+        </p>
       </div>
     );
   }
@@ -157,10 +181,14 @@ export function TransactionList({ transactions, categories, onDelete, loading }:
                 className="flex h-12 w-12 items-center justify-center rounded-lg border-2 border-foreground"
                 style={{ backgroundColor: category?.color || "#6366f1" }}
               >
-                <span className="text-sm font-bold text-white">{category?.name[0]}</span>
+                <span className="text-sm font-bold text-white">
+                  {category?.name[0]}
+                </span>
               </div>
               <div className="flex-1">
-                <div className="font-display font-bold">{tx.description || category?.name || "Unknown"}</div>
+                <div className="font-display font-bold">
+                  {tx.description || category?.name || "Unknown"}
+                </div>
                 <div className="text-xs text-muted-foreground">
                   {new Date(tx.transaction_date).toLocaleDateString()}
                 </div>
@@ -169,16 +197,19 @@ export function TransactionList({ transactions, categories, onDelete, loading }:
 
             <div className="flex items-center gap-3">
               <div className="text-right">
-                <div className="font-display text-lg font-bold">{fmt(tx.amount)}</div>
+                <div className="font-display text-lg font-bold">
+                  {fmt(tx.amount)}
+                </div>
               </div>
               {onDelete && (
-                <button
-                  onClick={() => handleDelete(tx.id)}
-                  disabled={deleting === tx.id}
-                  className="p-2 hover:bg-muted rounded-lg transition disabled:opacity-50"
-                >
-                  <Trash2 className="h-4 w-4 text-destructive" />
-                </button>
+                <ConfirmDelete
+                  itemLabel={
+                    fmt(tx.amount) +
+                    (tx.description ? ` — ${tx.description}` : "")
+                  }
+                  itemType="expense"
+                  onConfirm={() => handleDelete(tx.id)}
+                />
               )}
             </div>
           </div>

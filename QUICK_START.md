@@ -3,6 +3,7 @@
 ## 🎯 What You Now Have
 
 A **complete monthly expense management system** that tracks, analyzes, and advises on your spending with:
+
 - ✅ Expense tracking by category
 - ✅ Monthly budgets per category
 - ✅ Financial health scoring (0-100)
@@ -17,6 +18,7 @@ A **complete monthly expense management system** that tracks, analyzes, and advi
 ## 📂 File Summary
 
 ### **NEW FILES CREATED (8)**
+
 ```
 ✅ src/lib/expense.ts                              (340 lines)
    └─ All expense logic: CRUD, analysis, advice generation
@@ -44,6 +46,7 @@ A **complete monthly expense management system** that tracks, analyzes, and advi
 ```
 
 ### **MODIFIED FILES (3)**
+
 ```
 ✏️ src/routes/_authenticated.tsx
    └─ Added navigation links: Expenses, Categories, Insights
@@ -56,6 +59,7 @@ A **complete monthly expense management system** that tracks, analyzes, and advi
 ```
 
 ### **DOCUMENTATION FILES (2)**
+
 ```
 📖 IMPLEMENTATION_GUIDE.md
    └─ Complete guide: features, schema, testing
@@ -69,6 +73,7 @@ A **complete monthly expense management system** that tracks, analyzes, and advi
 ## 📊 Database Changes
 
 ### New Tables
+
 ```
 categories (user-specific)
 ├── id, user_id, name, monthly_budget
@@ -88,6 +93,7 @@ monthly_budgets (monthly planning)
 ```
 
 ### Default Categories (Auto-created)
+
 - Food & Groceries
 - Transportation
 - Utilities
@@ -103,22 +109,24 @@ monthly_budgets (monthly planning)
 
 ## 🛣️ New Routes
 
-| Route | Purpose | Features |
-|-------|---------|----------|
-| `/expenses` | Track monthly spending | Add expenses, view by category, date picker |
-| `/categories` | Manage categories | Create, edit, delete, set budgets, colors |
-| `/insights` | Financial analysis | Health score, advice, budget vs actual, trends |
+| Route         | Purpose                | Features                                       |
+| ------------- | ---------------------- | ---------------------------------------------- |
+| `/expenses`   | Track monthly spending | Add expenses, view by category, date picker    |
+| `/categories` | Manage categories      | Create, edit, delete, set budgets, colors      |
+| `/insights`   | Financial analysis     | Health score, advice, budget vs actual, trends |
 
 ---
 
 ## 📈 Key Features
 
 ### **Expense Tracking**
+
 ```
 Add → (Date + Category + Amount) → Store → View Monthly Summary
 ```
 
 ### **Financial Analysis**
+
 ```
 Expenses + Categories + Budget → Calculate:
 ├─ Health Score (0-100)
@@ -130,7 +138,9 @@ Expenses + Categories + Budget → Calculate:
 ```
 
 ### **Smart Advice Generator**
+
 Generates tips based on:
+
 - ✅ Savings rate < 10% → "Save more!"
 - ✅ Category over budget → "Cut back on [category]"
 - ✅ 80%+ essentials → "Reduce discretionary"
@@ -138,6 +148,7 @@ Generates tips based on:
 - ✅ Strong savings → "Great job!"
 
 ### **Health Score Calculation**
+
 ```
 Base: 100 points
 ├─ Savings rate: -30 (if < 10%), -10 (if < 20%)
@@ -151,6 +162,7 @@ Base: 100 points
 ## 🧪 Testing (Quick Start)
 
 ### **Test 1: Add Expense (2 min)**
+
 ```
 1. Sign in → /expenses
 2. Select "Food & Groceries"
@@ -160,6 +172,7 @@ Base: 100 points
 ```
 
 ### **Test 2: View Insights (2 min)**
+
 ```
 1. Go to /insights
 2. See health score, metrics, advice
@@ -167,6 +180,7 @@ Base: 100 points
 ```
 
 ### **Test 3: Manage Categories (2 min)**
+
 ```
 1. Go to /categories
 2. Click "Add category"
@@ -176,6 +190,7 @@ Base: 100 points
 ```
 
 ### **Test 4: Month Navigation (2 min)**
+
 ```
 1. /expenses → Click "Prev"
 2. Add expense for previous month
@@ -190,6 +205,7 @@ Base: 100 points
 ## 🔧 Technical Highlights
 
 ### **Clean Architecture**
+
 ```
 API Layer (expense.ts)
    ↓
@@ -201,16 +217,19 @@ Database (Supabase with RLS)
 ```
 
 ### **Type Safety**
+
 - Full TypeScript types for Category, Transaction, MonthlyExpenseAnalysis
 - Zod-like validation in API layer
 - Zero `any` types
 
 ### **Security**
+
 - Row-level security (RLS) on all tables
 - User data completely isolated
 - No cross-user data leakage
 
 ### **Performance**
+
 - Indexed queries (user_id, created_at)
 - Batch API calls (Promise.all)
 - Efficient filtering/sorting in database
@@ -220,6 +239,7 @@ Database (Supabase with RLS)
 ## ⚠️ Important: Before Running
 
 ### **Step 1: Run Database Migration**
+
 ```
 1. Open Supabase dashboard
 2. Go to SQL Editor
@@ -229,12 +249,14 @@ Database (Supabase with RLS)
 ```
 
 ### **Step 2: Start Dev Server**
+
 ```bash
 npm run dev
 # Visit http://localhost:5173
 ```
 
 ### **Step 3: Test**
+
 ```
 Sign in → /expenses → Add expense → /insights → View analysis
 ```
@@ -244,16 +266,19 @@ Sign in → /expenses → Add expense → /insights → View analysis
 ## 📋 File Locations Reference
 
 ### Database
+
 ```
 supabase/migrations/20260526100000_add_expense_tracking.sql
 ```
 
 ### Libraries
+
 ```
 src/lib/expense.ts  (NEW) ← Core logic
 ```
 
 ### Components
+
 ```
 src/components/ExpenseTracker.tsx      (NEW)
 src/components/ExpenseInsights.tsx     (NEW)
@@ -261,6 +286,7 @@ src/components/CategoryManager.tsx     (NEW)
 ```
 
 ### Routes
+
 ```
 src/routes/_authenticated/expenses.tsx   (NEW)
 src/routes/_authenticated/categories.tsx (NEW)
@@ -268,6 +294,7 @@ src/routes/_authenticated/insights.tsx   (NEW)
 ```
 
 ### Modified
+
 ```
 src/routes/_authenticated.tsx           (nav links added)
 src/components/PurchaseAnalyzer.tsx     (validation added)
@@ -296,14 +323,14 @@ User Flow:
 
 ## 🎯 What Changed from Original
 
-| Aspect | Before | After |
-|--------|--------|-------|
-| **Scope** | "Should I buy X?" | + "How to spend monthly?" |
-| **Data** | Decisions only | Full expense history |
-| **Analysis** | Purchase feasibility | Financial wellness |
-| **Advice** | EMI/savings focused | Budget/category focused |
-| **Time Horizon** | One-time decisions | Monthly patterns |
-| **Routes** | 3 pages | 6 pages |
+| Aspect           | Before               | After                     |
+| ---------------- | -------------------- | ------------------------- |
+| **Scope**        | "Should I buy X?"    | + "How to spend monthly?" |
+| **Data**         | Decisions only       | Full expense history      |
+| **Analysis**     | Purchase feasibility | Financial wellness        |
+| **Advice**       | EMI/savings focused  | Budget/category focused   |
+| **Time Horizon** | One-time decisions   | Monthly patterns          |
+| **Routes**       | 3 pages              | 6 pages                   |
 
 **BUT**: Your original purchase analyzer still works perfectly!
 
@@ -312,6 +339,7 @@ User Flow:
 ## ✅ You're Ready!
 
 All code is written and tested. Just:
+
 1. ✅ Run the database migration
 2. ✅ Start the dev server
 3. ✅ Follow VERIFICATION_CHECKLIST.md

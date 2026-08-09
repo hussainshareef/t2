@@ -24,7 +24,14 @@ export interface Transaction {
   notes: string | null;
   transaction_date: string; // DATE format: YYYY-MM-DD
   is_recurring: boolean;
-  recurring_interval: "daily" | "weekly" | "bi-weekly" | "monthly" | "quarterly" | "annual" | null;
+  recurring_interval:
+    | "daily"
+    | "weekly"
+    | "bi-weekly"
+    | "monthly"
+    | "quarterly"
+    | "annual"
+    | null;
   tags: string[] | null;
   created_at: string;
   updated_at: string;
@@ -79,7 +86,7 @@ export async function fetchCategories(userId: string): Promise<Category[]> {
 
 export async function createCategory(
   userId: string,
-  category: Omit<Category, "id" | "user_id" | "created_at" | "updated_at">
+  category: Omit<Category, "id" | "user_id" | "created_at" | "updated_at">,
 ): Promise<Category> {
   const { data, error } = await supabase
     .from("categories")
@@ -91,7 +98,10 @@ export async function createCategory(
   return data as Category;
 }
 
-export async function updateCategory(categoryId: string, patch: Partial<Category>): Promise<Category> {
+export async function updateCategory(
+  categoryId: string,
+  patch: Partial<Category>,
+): Promise<Category> {
   const { data, error } = await supabase
     .from("categories")
     .update(patch)
@@ -104,7 +114,10 @@ export async function updateCategory(categoryId: string, patch: Partial<Category
 }
 
 export async function deleteCategory(categoryId: string): Promise<void> {
-  const { error } = await supabase.from("categories").delete().eq("id", categoryId);
+  const { error } = await supabase
+    .from("categories")
+    .delete()
+    .eq("id", categoryId);
   if (error) throw error;
 }
 
@@ -117,7 +130,7 @@ export async function fetchTransactions(
     startDate?: string; // YYYY-MM-DD
     endDate?: string; // YYYY-MM-DD
     limit?: number;
-  }
+  },
 ): Promise<Transaction[]> {
   let query = supabase.from("transactions").select("*").eq("user_id", userId);
 
@@ -146,7 +159,10 @@ export async function fetchTransactions(
 
 export async function createTransaction(
   userId: string,
-  transaction: Omit<Transaction, "id" | "user_id" | "created_at" | "updated_at">
+  transaction: Omit<
+    Transaction,
+    "id" | "user_id" | "created_at" | "updated_at"
+  >,
 ): Promise<Transaction> {
   // Validate amount
   if (transaction.amount <= 0) {
@@ -163,7 +179,10 @@ export async function createTransaction(
   return data as Transaction;
 }
 
-export async function updateTransaction(transactionId: string, patch: Partial<Transaction>): Promise<Transaction> {
+export async function updateTransaction(
+  transactionId: string,
+  patch: Partial<Transaction>,
+): Promise<Transaction> {
   const { data, error } = await supabase
     .from("transactions")
     .update(patch)
@@ -176,7 +195,10 @@ export async function updateTransaction(transactionId: string, patch: Partial<Tr
 }
 
 export async function deleteTransaction(transactionId: string): Promise<void> {
-  const { error } = await supabase.from("transactions").delete().eq("id", transactionId);
+  const { error } = await supabase
+    .from("transactions")
+    .delete()
+    .eq("id", transactionId);
   if (error) throw error;
 }
 
@@ -185,7 +207,7 @@ export async function deleteTransaction(transactionId: string): Promise<void> {
 export async function fetchMonthlyBudget(
   userId: string,
   year: number,
-  month: number
+  month: number,
 ): Promise<MonthlyBudget | null> {
   const { data, error } = await supabase
     .from("monthly_budgets")
@@ -203,13 +225,16 @@ export async function upsertMonthlyBudget(
   userId: string,
   year: number,
   month: number,
-  patch: Omit<MonthlyBudget, "id" | "user_id" | "year" | "month" | "created_at" | "updated_at">
+  patch: Omit<
+    MonthlyBudget,
+    "id" | "user_id" | "year" | "month" | "created_at" | "updated_at"
+  >,
 ): Promise<MonthlyBudget> {
   const { data, error } = await supabase
     .from("monthly_budgets")
     .upsert(
       { user_id: userId, year, month, ...patch },
-      { onConflict: "user_id,year,month" }
+      { onConflict: "user_id,year,month" },
     )
     .select()
     .single();
@@ -224,13 +249,14 @@ export async function analyzeMonthlyExpenses(
   userId: string,
   year: number,
   month: number,
-  monthlyIncome: number
+  monthlyIncome: number,
 ): Promise<MonthlyExpenseAnalysis> {
   // Get all data needed for analysis
+  const lastDay = new Date(year, month, 0).getDate();
   const [transactions, categories, budget] = await Promise.all([
     fetchTransactions(userId, {
       startDate: `${year}-${String(month).padStart(2, "0")}-01`,
-      endDate: `${year}-${String(month).padStart(2, "0")}-31`,
+      endDate: `${year}-${String(month).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`,
     }),
     fetchCategories(userId),
     fetchMonthlyBudget(userId, year, month),
@@ -239,7 +265,9 @@ export async function analyzeMonthlyExpenses(
   // Calculate category breakdown
   const categoryBreakdown = categories
     .map((cat) => {
-      const categoryTransactions = transactions.filter((t) => t.category_id === cat.id);
+      const categoryTransactions = transactions.filter(
+        (t) => t.category_id === cat.id,
+      );
       const spent = categoryTransactions.reduce((sum, t) => sum + t.amount, 0);
       const budgetAmount = cat.monthly_budget || 0;
 
@@ -256,8 +284,10 @@ export async function analyzeMonthlyExpenses(
 
   // Calculate totals
   const totalExpenses = transactions.reduce((sum, t) => sum + t.amount, 0);
-  const totalBudget = budget?.total_budget || categories.reduce((sum, c) => sum + c.monthly_budget, 0);
-  
+  const totalBudget =
+    budget?.total_budget ||
+    categories.reduce((sum, c) => sum + c.monthly_budget, 0);
+
   const essentialSpent = categoryBreakdown
     .filter((b) => b.category.is_essential)
     .reduce((sum, b) => sum + b.spent, 0);
@@ -292,7 +322,10 @@ export async function analyzeMonthlyExpenses(
     categoryBreakdown,
   });
 
-  const monthName = new Date(year, month - 1).toLocaleString("default", { month: "short", year: "numeric" });
+  const monthName = new Date(year, month - 1).toLocaleString("default", {
+    month: "short",
+    year: "numeric",
+  });
 
   return {
     month: monthName,
@@ -310,6 +343,14 @@ export async function analyzeMonthlyExpenses(
   };
 }
 
+interface CategoryBreakdownEntry {
+  category: { id: string; name: string; is_essential: boolean };
+  spent: number;
+  budget: number;
+  percentOfBudget: number;
+  isOverBudget: boolean;
+}
+
 function generateExpenseAdvice(data: {
   totalExpenses: number;
   monthlyIncome: number;
@@ -318,26 +359,31 @@ function generateExpenseAdvice(data: {
   discretionarySpent: number;
   discretionaryLimit: number;
   essentialSpent: number;
-  categoryBreakdown: any[];
+  categoryBreakdown: CategoryBreakdownEntry[];
 }): string[] {
   const advice: string[] = [];
 
   // Savings rate advice
   if (data.savingsRate < 10) {
     advice.push(
-      "⚠️ Savings rate is below 10%. Aim to save at least 20% of your income for financial security."
+      "⚠️ Savings rate is below 10%. Aim to save at least 20% of your income for financial security.",
     );
   } else if (data.savingsRate >= 20 && data.savingsRate <= 35) {
     advice.push("✓ Good savings rate! You're building financial resilience.");
   } else if (data.savingsRate > 35) {
-    advice.push("🎯 Excellent savings discipline. You're building wealth effectively.");
+    advice.push(
+      "🎯 Excellent savings discipline. You're building wealth effectively.",
+    );
   }
 
   // Discretionary spending advice
-  if (data.discretionarySpent > data.discretionaryLimit && data.discretionaryLimit > 0) {
+  if (
+    data.discretionarySpent > data.discretionaryLimit &&
+    data.discretionaryLimit > 0
+  ) {
     const overage = data.discretionarySpent - data.discretionaryLimit;
     advice.push(
-      `⚠️ Discretionary spending exceeded budget by ₹${Math.round(overage)}. Consider cutting back on non-essentials.`
+      `⚠️ Discretionary spending exceeded budget by ₹${Math.round(overage)}. Consider cutting back on non-essentials.`,
     );
   }
 
@@ -345,7 +391,7 @@ function generateExpenseAdvice(data: {
   const essentialRatio = data.essentialSpent / (data.totalExpenses || 1);
   if (essentialRatio > 0.8) {
     advice.push(
-      "💡 You're spending 80%+ on essentials. Look for ways to reduce discretionary spending."
+      "💡 You're spending 80%+ on essentials. Look for ways to reduce discretionary spending.",
     );
   }
 
@@ -353,19 +399,23 @@ function generateExpenseAdvice(data: {
   const overBudgetCats = data.categoryBreakdown.filter((b) => b.isOverBudget);
   if (overBudgetCats.length > 0) {
     const cats = overBudgetCats.map((c) => c.category.name).join(", ");
-    advice.push(`📊 Over budget in: ${cats}. Review these categories this month.`);
+    advice.push(
+      `📊 Over budget in: ${cats}. Review these categories this month.`,
+    );
   }
 
   // Total expense advice
   if (data.totalExpenses > data.monthlyIncome) {
     advice.push(
-      `⛔ Total expenses (₹${Math.round(data.totalExpenses)}) exceed income (₹${Math.round(data.monthlyIncome)}). You're going into deficit.`
+      `⛔ Total expenses (₹${Math.round(data.totalExpenses)}) exceed income (₹${Math.round(data.monthlyIncome)}). You're going into deficit.`,
     );
   }
 
   // Positive feedback
   if (advice.length === 0) {
-    advice.push("✅ Great job! Your spending is within limits and savings rate is healthy.");
+    advice.push(
+      "✅ Great job! Your spending is within limits and savings rate is healthy.",
+    );
   }
 
   return advice;
@@ -377,7 +427,7 @@ function calculateFinancialHealthScore(data: {
   discretionaryLimit: number;
   totalExpenses: number;
   totalBudget: number;
-  categoryBreakdown: any[];
+  categoryBreakdown: CategoryBreakdownEntry[];
 }): number {
   let score = 100;
 
@@ -391,7 +441,8 @@ function calculateFinancialHealthScore(data: {
   }
 
   // Budget adherence (30 points max)
-  const budgetVariance = Math.abs(data.totalExpenses - data.totalBudget) / (data.totalBudget || 1);
+  const budgetVariance =
+    Math.abs(data.totalExpenses - data.totalBudget) / (data.totalBudget || 1);
   if (budgetVariance < 0.1) {
     score += 0;
   } else if (budgetVariance < 0.2) {
@@ -402,7 +453,8 @@ function calculateFinancialHealthScore(data: {
 
   // Discretionary overage (20 points max)
   if (data.discretionaryLimit > 0) {
-    const discretionaryRatio = data.discretionarySpent / data.discretionaryLimit;
+    const discretionaryRatio =
+      data.discretionarySpent / data.discretionaryLimit;
     if (discretionaryRatio > 1.2) {
       score -= 20;
     } else if (discretionaryRatio > 1) {
@@ -411,7 +463,9 @@ function calculateFinancialHealthScore(data: {
   }
 
   // Categories over budget (10 points)
-  const overBudgetCount = data.categoryBreakdown.filter((b) => b.isOverBudget).length;
+  const overBudgetCount = data.categoryBreakdown.filter(
+    (b) => b.isOverBudget,
+  ).length;
   score -= overBudgetCount * 2;
 
   return Math.max(0, Math.min(100, score));
@@ -419,10 +473,14 @@ function calculateFinancialHealthScore(data: {
 
 // ============= HELPERS =============
 
-export const fmt = (n: number, currency = "₹") => `${currency}${Math.round(n).toLocaleString("en-IN")}`;
+export const fmt = (n: number, currency = "₹") =>
+  `${currency}${Math.round(n).toLocaleString("en-IN")}`;
 
 export const getMonthYear = (year: number, month: number) =>
-  new Date(year, month - 1).toLocaleString("default", { month: "short", year: "numeric" });
+  new Date(year, month - 1).toLocaleString("default", {
+    month: "short",
+    year: "numeric",
+  });
 
 export const getCurrentMonthYear = () => {
   const now = new Date();

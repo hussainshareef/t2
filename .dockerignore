@@ -1,0 +1,13 @@
+node_modules
+.git
+.gitignore
+.env
+.env.local
+.env.*.example
+*.md
+bun.lock
+bunfig.toml
+.DS_Store
+.wrangler
+supabase/.branches
+supabase/.temp

@@ -1,4 +1,10 @@
-import { createFileRoute, Outlet, redirect, Link, useNavigate } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Outlet,
+  redirect,
+  Link,
+  useNavigate,
+} from "@tanstack/react-router";
 import { useAuth } from "@/hooks/use-auth";
 import { useEffect } from "react";
 
@@ -17,7 +23,9 @@ function AuthLayout() {
   if (loading || !user) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
-        <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Loading…</div>
+        <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          Loading…
+        </div>
       </div>
     );
   }
@@ -30,7 +38,9 @@ function AuthLayout() {
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-foreground bg-primary font-display text-lg font-black">
               T2
             </div>
-            <span className="font-display text-lg font-bold tracking-tight">Think Twice</span>
+            <span className="font-display text-lg font-bold tracking-tight">
+              Think Twice
+            </span>
           </Link>
           <nav className="flex items-center gap-1 sm:gap-2 flex-wrap">
             <Link

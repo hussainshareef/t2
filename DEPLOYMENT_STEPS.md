@@ -3,10 +3,12 @@
 ## Phase 1: Database Setup (5 minutes)
 
 ### Step 1.1: Get the Migration SQL
+
 - File location: `supabase/migrations/20260526100000_add_expense_tracking.sql`
 - This file creates 3 new tables with RLS policies
 
 ### Step 1.2: Execute in Supabase
+
 ```
 1. Open https://supabase.com/
 2. Log in with your account
@@ -19,6 +21,7 @@
 ```
 
 ### Step 1.3: Verify Tables Created
+
 ```
 1. Go to "Tables" (left sidebar)
 2. Should see 3 new tables:
@@ -29,6 +32,7 @@
 ```
 
 ### Step 1.4: Verify Default Categories
+
 ```
 1. Click on "categories" table
 2. Browse data tab
@@ -67,6 +71,7 @@
 ```
 
 **Modified files:**
+
 ```
 ✏️ src/routes/_authenticated.tsx
 ✏️ src/components/PurchaseAnalyzer.tsx
@@ -78,18 +83,21 @@
 Open each new file and check imports are correct:
 
 **src/lib/expense.ts:**
+
 ```typescript
 import { supabase } from "@/integrations/supabase/client";
 // ✅ Should not have error
 ```
 
 **src/components/ExpenseTracker.tsx:**
+
 ```typescript
 import { Transaction, Category, fmt } from "@/lib/expense";
 // ✅ Should not have error
 ```
 
-**src/routes/_authenticated/expenses.tsx:**
+**src/routes/\_authenticated/expenses.tsx:**
+
 ```typescript
 import { fetchCategories, createTransaction } from "@/lib/expense";
 // ✅ Should not have error
@@ -98,6 +106,7 @@ import { fetchCategories, createTransaction } from "@/lib/expense";
 ### Step 2.3: Check Navigation Update
 
 Open `src/routes/_authenticated.tsx` and verify:
+
 ```tsx
 <Link to="/expenses" ...>Expenses</Link>
 <Link to="/categories" ...>Categories</Link>
@@ -112,12 +121,14 @@ Open `src/routes/_authenticated.tsx` and verify:
 ## Phase 3: Build & Run (5 minutes)
 
 ### Step 3.1: Install Dependencies
+
 ```bash
 npm install
 # (Should be instant - no new packages added)
 ```
 
 ### Step 3.2: Verify TypeScript
+
 ```bash
 npm run build
 # Should complete without errors
@@ -125,12 +136,14 @@ npm run build
 ```
 
 ### Step 3.3: Verify Linting
+
 ```bash
 npm run lint
 # Should have 0 errors (warnings are okay)
 ```
 
 ### Step 3.4: Start Dev Server
+
 ```bash
 npm run dev
 # Should output:
@@ -139,6 +152,7 @@ npm run dev
 ```
 
 ### Step 3.5: Open in Browser
+
 ```
 1. Open http://localhost:5173
 2. Should see T2 home page
@@ -153,6 +167,7 @@ npm run dev
 ## Phase 4: Feature Testing (15 minutes)
 
 ### Test 1: Navigation Links (2 min)
+
 ```
 After signing in:
 1. Click "Expenses" → Should show /expenses page
@@ -166,6 +181,7 @@ After signing in:
 ```
 
 ### Test 2: Add Expense (3 min)
+
 ```
 On /expenses page:
 1. Category dropdown → Should have Food & Groceries, etc
@@ -182,6 +198,7 @@ On /expenses page:
 ```
 
 ### Test 3: Monthly Navigation (2 min)
+
 ```
 On /expenses page:
 1. See month selector at top: "May 2026"
@@ -194,6 +211,7 @@ On /expenses page:
 ```
 
 ### Test 4: View Insights (3 min)
+
 ```
 On /insights page:
 1. Should see month selector (current month)
@@ -210,6 +228,7 @@ On /insights page:
 ```
 
 ### Test 5: Category Management (3 min)
+
 ```
 On /categories page:
 1. Should see 10 default categories
@@ -225,6 +244,7 @@ On /categories page:
 ```
 
 ### Test 6: Data Persistence (2 min)
+
 ```
 1. Add an expense on /expenses
 2. Refresh page (F5)
@@ -244,6 +264,7 @@ On /categories page:
 ## Phase 5: Security Check (5 minutes)
 
 ### Test 7: User Data Isolation
+
 ```
 IMPORTANT: Test with 2 different Google accounts
 
@@ -311,6 +332,7 @@ Performance:
 ## 🎉 Deployment Complete!
 
 You now have a fully functional expense management app with:
+
 - ✅ Monthly expense tracking
 - ✅ Category-based organization
 - ✅ Budget management
@@ -323,6 +345,7 @@ You now have a fully functional expense management app with:
 ## 📞 Troubleshooting
 
 ### "Tables not found" Error
+
 ```
 Solution:
 1. Check Supabase dashboard > Tables
@@ -332,6 +355,7 @@ Solution:
 ```
 
 ### "RLS policy violation" Error
+
 ```
 Solution:
 1. Check Supabase > Authentication > Users
@@ -344,6 +368,7 @@ Solution:
 ```
 
 ### "Cannot find module" Error
+
 ```
 Solution:
 1. Check file exists at exact path
@@ -354,6 +379,7 @@ Solution:
 ```
 
 ### Build Fails
+
 ```
 Solution:
 1. Check error message carefully
@@ -368,6 +394,7 @@ Solution:
 ## 📚 Documentation Files
 
 For more details, see:
+
 - **QUICK_START.md** - Overview of all changes
 - **IMPLEMENTATION_GUIDE.md** - Detailed feature documentation
 - **VERIFICATION_CHECKLIST.md** - 10 manual tests + edge cases

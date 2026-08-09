@@ -1,0 +1,38 @@
+# =============================================================================
+# T2 (Think Twice) — Docker Compose (production)
+#
+# Builds the multi-stage Dockerfile (production target) and runs the app
+# with SSR support via the Vite dev server.
+#
+# For development with hot-reload, use:
+#   docker compose -f docker-compose.dev.yml up
+# Or run locally:
+#   npm run dev
+#
+# Usage:
+#   cp .env.docker.example .env
+#   docker compose up -d
+#   open http://localhost:5173
+# =============================================================================
+
+services:
+
+  # ---- T2 Frontend App (production SSR) ---------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    ports:
+      # Vite dev server (configured by @lovable.dev/vite-tanstack-config)
+      # listens on port 8080 inside the container → exposed as 5173 on host
+      - "5173:8080"
+    environment:
+      # Client-side (browser) — uses the Supabase URL from the env file
+      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL:-https://hbgkiqxrssbqryagdwly.supabase.co}
+      - VITE_SUPABASE_PUBLISHABLE_KEY=${VITE_SUPABASE_PUBLISHABLE_KEY}
+      # Server-side (SSR) — TanStack Start reads these from process.env
+      - SUPABASE_URL=${SUPABASE_URL:-https://hbgkiqxrssbqryagdwly.supabase.co}
+      - SUPABASE_PUBLISHABLE_KEY=${SUPABASE_PUBLISHABLE_KEY}
+    # Keep the container running and restart on crash
+    restart: unless-stopped

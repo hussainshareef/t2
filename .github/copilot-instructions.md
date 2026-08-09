@@ -12,6 +12,7 @@
 ## Architecture
 
 ### Route Structure (File-based with TanStack Router)
+
 - `src/routes/__root.tsx` - Root layout with QueryClientProvider, AuthProvider, Toaster (sonner)
 - `src/routes/login.tsx` - OAuth login via Lovable Cloud + Google
 - `src/routes/_authenticated.tsx` - Auth guard layout; redirects unauthenticated users to `/login`
@@ -21,10 +22,12 @@
 - `src/routes/index.tsx` - Landing page (public)
 
 ### Core Components & Logic
+
 - **`src/components/PurchaseAnalyzer.tsx`**: Main UI component for purchase analysis. Reads form input (salary, expenses, EMI, savings, price, fundingMode) → calls `analyze(input)` → displays verdict + coaching notes
 - **`src/lib/finance.ts`**: Pure financial logic. Exports `analyze(input: AnalysisInput): Analysis` that returns verdict ("go"/"caution"/"stop") + ratio calculations + personalized coach notes. Key metrics: EMI ratio (target <25%), emergency cushion (target ≥3 months)
 
 ### Authentication & Integration
+
 - **Supabase** (`src/integrations/supabase/`): Handles user auth via Lovable Cloud's OAuth proxy
   - `client.ts` - Supabase JS client (auto-generated, uses VITE_SUPABASE_URL + VITE_SUPABASE_PUBLISHABLE_KEY)
   - `client.server.ts` - SSR-compatible variant
@@ -33,11 +36,13 @@
 - **Auth Hook** (`src/hooks/use-auth.tsx`): React context wrapper around Supabase auth state. Exports `useAuth()` → `{ user, session, loading, signOut }`
 
 ### Data & State Management
+
 - **React Query** (TanStack React Query v5): Already provided to router context in `src/router.tsx`; use `QueryClientProvider` pattern
 - **React Hook Form** + **Zod**: Available for forms; paired with `@hookform/resolvers`
 - **UI Library**: Radix-UI primitives in `src/components/ui/` + Tailwind v4.2
 
 ### Server & Deployment
+
 - **SSR Entry**: `src/server.ts` wraps TanStack Start's server entry; includes error capture/page rendering via `error-capture.ts`
 - **Build Target**: Cloudflare Workers (`wrangler.jsonc` main = `src/server.ts`; compatibility flags include `nodejs_compat`)
 - **Environment**: `VITE_*` vars (client-side), `process.env.*` (server-side); Vite replaces at build time

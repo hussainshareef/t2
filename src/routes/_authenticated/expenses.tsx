@@ -1,9 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
-import { fetchCategories, fetchTransactions, createTransaction, deleteTransaction, getCurrentMonthYear } from "@/lib/expense";
+import {
+  fetchCategories,
+  fetchTransactions,
+  createTransaction,
+  deleteTransaction,
+  getCurrentMonthYear,
+} from "@/lib/expense";
 import { TransactionForm, TransactionList } from "@/components/ExpenseTracker";
-import { type Transaction, type Category } from "@/lib/expense";
+import { type Transaction } from "@/lib/expense";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/expenses")({
@@ -13,61 +20,64 @@ export const Route = createFileRoute("/_authenticated/expenses")({
 
 function ExpensesPage() {
   const { user } = useAuth();
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
-  const [loading, setLoading] = useState(true);
+  const queryClient = useQueryClient();
   const [selectedMonth, setSelectedMonth] = useState(getCurrentMonthYear());
 
-  useEffect(() => {
-    if (!user) return;
-    loadData();
-  }, [user, selectedMonth]);
+  const monthKey = `${selectedMonth.year}-${String(selectedMonth.month).padStart(2, "0")}`;
 
-  const loadData = async () => {
-    if (!user) return;
-    setLoading(true);
-    try {
-      const [cats, txs] = await Promise.all([
-        fetchCategories(user.id),
-        fetchTransactions(user.id, {
-          startDate: `${selectedMonth.year}-${String(selectedMonth.month).padStart(2, "0")}-01`,
-          endDate: `${selectedMonth.year}-${String(selectedMonth.month).padStart(2, "0")}-31`,
-        }),
-      ]);
-      setCategories(cats);
-      setTransactions(txs);
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Failed to load data");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleAddTransaction = async (tx: Omit<Transaction, "id" | "user_id" | "created_at" | "updated_at">) => {
-    if (!user) return;
-    try {
-      const newTx = await createTransaction(user.id, tx);
-      setTransactions([newTx, ...transactions]);
-      toast.success("Expense added");
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Failed to add expense");
-    }
-  };
-
-  const handleDeleteTransaction = async (id: string) => {
-    try {
-      await deleteTransaction(id);
-      setTransactions(transactions.filter((t) => t.id !== id));
-      toast.success("Expense deleted");
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Failed to delete expense");
-    }
-  };
-
-  const monthStr = new Date(selectedMonth.year, selectedMonth.month - 1).toLocaleString("default", {
-    month: "long",
-    year: "numeric",
+  // ---- Queries ----
+  const categoriesQuery = useQuery({
+    queryKey: ["categories", user?.id],
+    queryFn: () => fetchCategories(user!.id),
+    enabled: !!user,
   });
+
+  const transactionsQuery = useQuery({
+    queryKey: [
+      "transactions",
+      user?.id,
+      selectedMonth.year,
+      selectedMonth.month,
+    ],
+    queryFn: () =>
+      fetchTransactions(user!.id, {
+        startDate: `${monthKey}-01`,
+        endDate: `${monthKey}-${new Date(selectedMonth.year, selectedMonth.month, 0).getDate()}`,
+      }),
+    enabled: !!user,
+  });
+
+  // ---- Mutations ----
+  const addMutation = useMutation({
+    mutationFn: (
+      tx: Omit<Transaction, "id" | "user_id" | "created_at" | "updated_at">,
+    ) => createTransaction(user!.id, tx),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["transactions", user?.id] });
+      toast.success("Expense added");
+    },
+    onError: (e) =>
+      toast.error(e instanceof Error ? e.message : "Failed to add expense"),
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: string) => deleteTransaction(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["transactions", user?.id] });
+      toast.success("Expense deleted");
+    },
+    onError: (e) =>
+      toast.error(e instanceof Error ? e.message : "Failed to delete expense"),
+  });
+
+  const monthStr = new Date(
+    selectedMonth.year,
+    selectedMonth.month - 1,
+  ).toLocaleString("default", { month: "long", year: "numeric" });
+
+  const isLoading = categoriesQuery.isLoading || transactionsQuery.isLoading;
+  const categories = categoriesQuery.data ?? [];
+  const transactions = transactionsQuery.data ?? [];
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-12">
@@ -75,8 +85,12 @@ function ExpensesPage() {
         <div className="font-mono text-xs font-bold uppercase tracking-widest text-muted-foreground">
           · Monthly tracking
         </div>
-        <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">Expenses</h1>
-        <p className="mt-2 text-lg text-muted-foreground">Track your monthly spending with category breakdown.</p>
+        <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
+          Expenses
+        </h1>
+        <p className="mt-2 text-lg text-muted-foreground">
+          Track your monthly spending with category breakdown.
+        </p>
       </div>
 
       {/* Month selector */}
@@ -84,17 +98,25 @@ function ExpensesPage() {
         <button
           onClick={() => {
             const prev = new Date(selectedMonth.year, selectedMonth.month - 2);
-            setSelectedMonth({ year: prev.getFullYear(), month: prev.getMonth() + 1 });
+            setSelectedMonth({
+              year: prev.getFullYear(),
+              month: prev.getMonth() + 1,
+            });
           }}
           className="px-4 py-2 rounded-lg border-2 border-foreground bg-muted hover:bg-muted/80 transition"
         >
           ← Prev
         </button>
-        <span className="font-display text-lg font-bold min-w-[150px] text-center">{monthStr}</span>
+        <span className="font-display text-lg font-bold min-w-[150px] text-center">
+          {monthStr}
+        </span>
         <button
           onClick={() => {
             const next = new Date(selectedMonth.year, selectedMonth.month);
-            setSelectedMonth({ year: next.getFullYear(), month: next.getMonth() + 1 });
+            setSelectedMonth({
+              year: next.getFullYear(),
+              month: next.getMonth() + 1,
+            });
           }}
           className="px-4 py-2 rounded-lg border-2 border-foreground bg-muted hover:bg-muted/80 transition"
         >
@@ -102,22 +124,22 @@ function ExpensesPage() {
         </button>
       </div>
 
-      {loading ? (
+      {isLoading ? (
         <div className="text-sm text-muted-foreground">Loading expenses…</div>
       ) : (
         <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <TransactionForm
               categories={categories}
-              onSubmit={handleAddTransaction}
-              loading={false}
+              onSubmit={(tx) => addMutation.mutate(tx)}
+              loading={addMutation.isPending}
             />
           </div>
           <div>
             <TransactionList
               transactions={transactions}
               categories={new Map(categories.map((c) => [c.id, c]))}
-              onDelete={handleDeleteTransaction}
+              onDelete={(id) => deleteMutation.mutate(id)}
             />
           </div>
         </div>

@@ -135,6 +135,7 @@
 ## Data Flow Diagram
 
 ### 1. Add Expense Flow
+
 ```
 User Input (Category, Amount, Date)
     ↓
@@ -156,6 +157,7 @@ Toast: "Expense added"
 ```
 
 ### 2. View Insights Flow
+
 ```
 User Navigates to /insights
     ↓
@@ -194,6 +196,7 @@ ExpenseInsights Component renders:
 ```
 
 ### 3. Security Flow
+
 ```
 User Makes Request
     ↓
@@ -463,6 +466,7 @@ Query Filtering
 ---
 
 This architecture ensures:
+
 - ✅ Clear separation of concerns
 - ✅ Type-safe data flow
 - ✅ Secure user isolation

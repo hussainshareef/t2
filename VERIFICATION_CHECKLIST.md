@@ -3,6 +3,7 @@
 ## Pre-Deployment Verification
 
 ### ✅ Database Setup
+
 - [ ] Open Supabase dashboard
 - [ ] Go to SQL Editor
 - [ ] Copy entire contents of `supabase/migrations/20260526100000_add_expense_tracking.sql`
@@ -12,6 +13,7 @@
 - [ ] Confirm default categories exist in your profile
 
 ### ✅ Code Verification
+
 - [ ] Verify all 8 new/modified files are in place:
   - [ ] `src/lib/expense.ts` exists (NEW)
   - [ ] `src/components/ExpenseTracker.tsx` exists (NEW)
@@ -25,6 +27,7 @@
   - [ ] `src/routes/_authenticated/history.tsx` has `.eq("user_id", user.id)` filter
 
 ### ✅ TypeScript Compilation
+
 ```bash
 npm run build
 # Should complete without errors
@@ -32,6 +35,7 @@ npm run build
 ```
 
 ### ✅ Linting
+
 ```bash
 npm run lint
 # Should have no errors (warnings are okay)
@@ -42,6 +46,7 @@ npm run lint
 ## Feature Verification (Manual Testing)
 
 ### 1️⃣ **Authentication Flow**
+
 ```
 Test Case: Login and Session Persistence
 1. Visit http://localhost:5173
@@ -55,6 +60,7 @@ Expected: ✅ User logged in with profile data
 ```
 
 ### 2️⃣ **Expense Tracking**
+
 ```
 Test Case: Add Multiple Expenses
 1. Sign in
@@ -73,6 +79,7 @@ Expected: ✅ All expenses appear in list
 ```
 
 ### 3️⃣ **Category Management**
+
 ```
 Test Case: Create & Edit Categories
 1. Navigate to /categories
@@ -91,6 +98,7 @@ Expected: ✅ New category created
 ```
 
 ### 4️⃣ **Financial Insights**
+
 ```
 Test Case: View Monthly Analysis
 1. Ensure you have 3+ expenses in current month
@@ -110,6 +118,7 @@ Expected: ✅ All metrics calculate correctly
 ```
 
 ### 5️⃣ **Month Navigation**
+
 ```
 Test Case: Navigate Between Months
 1. Go to /expenses
@@ -128,6 +137,7 @@ Expected: ✅ Navigation works
 ```
 
 ### 6️⃣ **Budget Warnings**
+
 ```
 Test Case: Over-Budget Alerts
 1. Go to /categories
@@ -145,6 +155,7 @@ Expected: ✅ Category shows 120% of budget
 ```
 
 ### 7️⃣ **Financial Health Calculations**
+
 ```
 Test Case: Health Score Calculation
 Scenario: Monthly salary ₹80,000
@@ -159,6 +170,7 @@ Expected: ✅ Health score >= 80 (high savings rate)
 ```
 
 ### 8️⃣ **Input Validation**
+
 ```
 Test Case: Prevent Invalid Inputs
 1. Go to /expenses
@@ -174,6 +186,7 @@ Expected: ✅ Negative values rejected
 ```
 
 ### 9️⃣ **Data Isolation (Security)**
+
 ```
 Test Case: User Data Privacy
 1. Sign in as User A
@@ -189,6 +202,7 @@ Expected: ✅ No cross-user data visible
 ```
 
 ### 🔟 **Delete Operations**
+
 ```
 Test Case: Delete Expense
 1. Go to /expenses
@@ -208,6 +222,7 @@ Expected: ✅ Delete works immediately
 ## Performance Checks
 
 ### Response Time
+
 ```
 Test: Load /insights with 100+ expenses
 Expected: < 2 seconds to load and render
@@ -215,6 +230,7 @@ If slower: Check database indexes, optimize queries
 ```
 
 ### Network Requests
+
 ```
 Test: Monitor Network tab in DevTools
 - /expenses: Should make 2 requests (categories + transactions)
@@ -228,6 +244,7 @@ Expected: Each route batches requests efficiently
 ## Edge Cases to Test
 
 ### Empty States
+
 ```
 1. New user, no expenses
    - /expenses: "No expenses yet" message
@@ -239,6 +256,7 @@ Expected: Each route batches requests efficiently
 ```
 
 ### Boundary Conditions
+
 ```
 1. Expense exactly on month boundary
    - Add on 1st of month
@@ -256,6 +274,7 @@ Expected: Each route batches requests efficiently
 ```
 
 ### Date Handling
+
 ```
 1. Set current date to Feb 29 (leap year)
    - Month navigation should work
@@ -268,6 +287,7 @@ Expected: Each route batches requests efficiently
 ## Troubleshooting Guide
 
 ### Error: "Missing SUPABASE_URL"
+
 ```
 Fix: Check .env.local file
 - VITE_SUPABASE_URL = your-supabase-url.supabase.co
@@ -276,6 +296,7 @@ Restart dev server after changes
 ```
 
 ### Error: "Users can view their own categories" (403)
+
 ```
 Fix: RLS policies not applied
 - Go to Supabase > SQL Editor
@@ -284,6 +305,7 @@ Fix: RLS policies not applied
 ```
 
 ### Error: "Categories table not found"
+
 ```
 Fix: Migration not executed
 - Go to Supabase > SQL Editor
@@ -292,6 +314,7 @@ Fix: Migration not executed
 ```
 
 ### Error: "Cannot find module 'src/lib/expense'"
+
 ```
 Fix: File path issue
 - Verify file at: src/lib/expense.ts (not src/lib/expenses.ts)
@@ -300,6 +323,7 @@ Fix: File path issue
 ```
 
 ### Expenses not appearing
+
 ```
 Debug steps:
 1. Check DevTools > Network: See API call?
@@ -310,6 +334,7 @@ Debug steps:
 ```
 
 ### Health score always shows 100
+
 ```
 Debug: Check calculateFinancialHealthScore() logic
 - Verify savingsRate calculation
@@ -357,6 +382,7 @@ Before considering complete:
 ## Need Help?
 
 Check these in order:
+
 1. Browser DevTools Console - Check for JavaScript errors
 2. Network tab - Verify API calls being made
 3. Supabase Dashboard > Logs - Check database errors

@@ -5,6 +5,7 @@
 Your T2 app now tracks **monthly expenses** with **financial advice**. The system includes:
 
 ### ✅ Core Features
+
 - **Expense Tracking**: Add daily expenses with categories, amounts, dates
 - **Budget Management**: Set monthly budgets per category
 - **Financial Analysis**: Automatic calculation of spending patterns
@@ -14,6 +15,7 @@ Your T2 app now tracks **monthly expenses** with **financial advice**. The syste
 - **Time Navigation**: View any month's data with easy navigation
 
 ### ✅ Technical Features
+
 - Full TypeScript with type safety
 - Supabase authentication with RLS security
 - React Query for state management
@@ -27,16 +29,18 @@ Your T2 app now tracks **monthly expenses** with **financial advice**. The syste
 
 ### 📁 NEW FILES (8 total)
 
-#### 1. **Database Migration** 
+#### 1. **Database Migration**
+
 - **File**: `supabase/migrations/20260526100000_add_expense_tracking.sql`
 - **Lines**: ~180
 - **Creates**: 3 tables (categories, transactions, monthly_budgets)
 - **Includes**: RLS policies, default categories, indexes
 
 #### 2. **Core Library**
+
 - **File**: `src/lib/expense.ts`
 - **Lines**: ~340
-- **Exports**: 
+- **Exports**:
   - `fetchCategories()`, `createCategory()`, `updateCategory()`, `deleteCategory()`
   - `fetchTransactions()`, `createTransaction()`, `updateTransaction()`, `deleteTransaction()`
   - `fetchMonthlyBudget()`, `upsertMonthlyBudget()`
@@ -45,6 +49,7 @@ Your T2 app now tracks **monthly expenses** with **financial advice**. The syste
   - `calculateFinancialHealthScore()` - Wellness rating
 
 #### 3. **UI Components** (3 files)
+
 - **File**: `src/components/ExpenseTracker.tsx` (~95 lines)
   - `TransactionForm` - Add new expense
   - `TransactionList` - View/delete expenses
@@ -61,6 +66,7 @@ Your T2 app now tracks **monthly expenses** with **financial advice**. The syste
   - Essential vs discretionary toggle
 
 #### 4. **Routes** (3 new pages)
+
 - **File**: `src/routes/_authenticated/expenses.tsx`
   - **Route**: `/expenses`
   - **Function**: Add and view monthly transactions
@@ -79,16 +85,19 @@ Your T2 app now tracks **monthly expenses** with **financial advice**. The syste
 ### ✏️ MODIFIED FILES (3 total)
 
 #### 1. **Navigation Header**
+
 - **File**: `src/routes/_authenticated.tsx`
 - **Change**: Added links to new routes
 - **New Links**: Expenses, Categories, Insights
 
 #### 2. **Input Validation**
+
 - **File**: `src/components/PurchaseAnalyzer.tsx`
 - **Change**: Prevent negative number inputs
 - **Improvement**: User cannot enter invalid values
 
 #### 3. **Security Bug Fix** ⚠️ IMPORTANT
+
 - **File**: `src/routes/_authenticated/history.tsx`
 - **Change**: Added `.eq("user_id", user.id)` filter
 - **Issue Fixed**: Was showing ALL users' decisions instead of just current user's
@@ -106,6 +115,7 @@ Your T2 app now tracks **monthly expenses** with **financial advice**. The syste
 ## Database Schema
 
 ### Categories Table
+
 ```sql
 Categories {
   id: UUID (primary key)
@@ -123,6 +133,7 @@ Categories {
 ```
 
 ### Transactions Table
+
 ```sql
 Transactions {
   id: UUID (primary key)
@@ -143,6 +154,7 @@ Transactions {
 ```
 
 ### Monthly Budgets Table
+
 ```sql
 Monthly_Budgets {
   id: UUID (primary key)
@@ -164,6 +176,7 @@ Monthly_Budgets {
 ## Key Calculations
 
 ### Health Score (0-100)
+
 ```
 Formula:
   Base: 100
@@ -174,11 +187,12 @@ Formula:
   - 20 points if discretionary spending > 120%
   - 10 points if discretionary spending > 100%
   - 2 points per category over budget
-  
+
 Result: Clamped to 0-100 range
 ```
 
 ### Financial Advice (Types)
+
 1. **Savings Rate Advice** - Based on % of income saved
 2. **Discretionary Spending Advice** - If exceeds limit
 3. **Essential Ratio Advice** - If > 80% on essentials
@@ -252,33 +266,36 @@ T2 Project Root/
 
 ## Code Statistics
 
-| Category | Count | Lines |
-|----------|-------|-------|
-| New Files | 8 | ~1,400 |
-| Modified Files | 3 | ~50 changes |
-| New Routes | 3 | ~260 |
-| New Components | 3 | ~325 |
-| New Library | 1 | ~340 |
-| Database Migration | 1 | ~180 |
-| Documentation | 4 | ~1,000 |
-| **TOTAL** | **23** | **~3,500** |
+| Category           | Count  | Lines       |
+| ------------------ | ------ | ----------- |
+| New Files          | 8      | ~1,400      |
+| Modified Files     | 3      | ~50 changes |
+| New Routes         | 3      | ~260        |
+| New Components     | 3      | ~325        |
+| New Library        | 1      | ~340        |
+| Database Migration | 1      | ~180        |
+| Documentation      | 4      | ~1,000      |
+| **TOTAL**          | **23** | **~3,500**  |
 
 ---
 
 ## Testing Approach
 
 ### Unit Testing (Code Level)
+
 - ✅ Type safety (TypeScript strict mode)
 - ✅ Input validation (non-negative amounts)
 - ✅ RLS policies (database level)
 
 ### Integration Testing (Feature Level)
+
 - ✅ Add expense → appears in list
 - ✅ Category budget → shows in insights
 - ✅ Month navigation → filters correctly
 - ✅ User isolation → no cross-user data
 
 ### Verification Checklist
+
 - 10 manual tests provided
 - Edge cases covered
 - Troubleshooting guide included
@@ -321,21 +338,25 @@ Cycle Repeats
 ## Security Features
 
 ✅ **Row-Level Security (RLS)**
+
 - Users can only see their own data
 - Supabase enforces at database level
 - Cannot be bypassed with SQL
 
 ✅ **Input Validation**
+
 - Amounts must be > 0
 - Dates must be valid
 - Categories belong to user
 
 ✅ **Authentication**
+
 - OAuth with Google
 - Sessions managed by Supabase
 - No passwords stored
 
 ✅ **Data Isolation**
+
 - Foreign key constraints
 - User_id check on every query
 - Cascading deletes prevent orphans
@@ -370,7 +391,6 @@ Cycle Repeats
 1. ✅ **Run Database Migration**
    - Execute SQL in Supabase
    - Verify 3 tables created
-   
 2. ✅ **Start Dev Server**
    - `npm run dev`
    - Visit http://localhost:5173

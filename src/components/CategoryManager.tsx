@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { Category, fmt } from "@/lib/expense";
-import { Edit2, Trash2, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
+import { ConfirmDelete } from "@/components/ConfirmDelete";
 
 interface CategoryFormProps {
   categories: Category[];
-  onAddCategory: (category: Omit<Category, "id" | "user_id" | "created_at" | "updated_at">) => Promise<void>;
+  onAddCategory: (
+    category: Omit<Category, "id" | "user_id" | "created_at" | "updated_at">,
+  ) => Promise<void>;
   onUpdateCategory: (id: string, patch: Partial<Category>) => Promise<void>;
   onDeleteCategory: (id: string) => Promise<void>;
   loading?: boolean;
@@ -48,7 +51,10 @@ export function CategoryManager({
     <div className="space-y-6">
       {/* Add Category Form */}
       {showForm && (
-        <form onSubmit={handleAddCategory} className="rounded-2xl border-2 border-foreground bg-card p-6 shadow-brutal">
+        <form
+          onSubmit={handleAddCategory}
+          className="rounded-2xl border-2 border-foreground bg-card p-6 shadow-brutal"
+        >
           <h3 className="mb-6 font-display text-xl font-bold">Add category</h3>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -72,7 +78,9 @@ export function CategoryManager({
               <input
                 type="number"
                 value={form.monthly_budget || ""}
-                onChange={(e) => setForm({ ...form, monthly_budget: Number(e.target.value) })}
+                onChange={(e) =>
+                  setForm({ ...form, monthly_budget: Number(e.target.value) })
+                }
                 placeholder="0"
                 className="w-full rounded-lg border-2 border-foreground bg-background px-3 py-2.5 font-mono text-sm outline-none focus:ring-4 focus:ring-primary/40"
               />
@@ -95,10 +103,14 @@ export function CategoryManager({
                 <input
                   type="checkbox"
                   checked={form.is_essential}
-                  onChange={(e) => setForm({ ...form, is_essential: e.target.checked })}
+                  onChange={(e) =>
+                    setForm({ ...form, is_essential: e.target.checked })
+                  }
                   className="h-4 w-4 rounded border-2 border-foreground"
                 />
-                <span className="text-sm font-semibold">Essential expense (e.g., food, utilities)</span>
+                <span className="text-sm font-semibold">
+                  Essential expense (e.g., food, utilities)
+                </span>
               </label>
             </div>
           </div>
@@ -156,17 +168,19 @@ export function CategoryManager({
                   )}
                 </div>
                 <div className="mt-2 text-sm text-muted-foreground">
-                  Budget: <span className="font-mono font-bold">{fmt(cat.monthly_budget)}</span>
+                  Budget:{" "}
+                  <span className="font-mono font-bold">
+                    {fmt(cat.monthly_budget)}
+                  </span>
                 </div>
               </div>
 
               <div className="flex gap-2">
-                <button
-                  onClick={() => onDeleteCategory(cat.id)}
-                  className="p-1.5 hover:bg-muted rounded transition"
-                >
-                  <Trash2 className="h-4 w-4 text-destructive" />
-                </button>
+                <ConfirmDelete
+                  itemLabel={cat.name}
+                  itemType="category"
+                  onConfirm={() => onDeleteCategory(cat.id)}
+                />
               </div>
             </div>
           </div>

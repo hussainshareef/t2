@@ -15,7 +15,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "T2 — Think Twice. Spend Right." },
       {
         property: "og:description",
-        content: "AI financial decision coach. Should you buy this? Find out before you regret it.",
+        content:
+          "AI financial decision coach. Should you buy this? Find out before you regret it.",
       },
     ],
   }),
@@ -33,7 +34,9 @@ function Index() {
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-foreground bg-primary font-display text-lg font-black">
               T2
             </div>
-            <span className="font-display text-lg font-bold tracking-tight">Think Twice</span>
+            <span className="font-display text-lg font-bold tracking-tight">
+              Think Twice
+            </span>
           </a>
           <div className="flex items-center gap-2">
             {user ? (
@@ -45,7 +48,10 @@ function Index() {
               </Link>
             ) : (
               <>
-                <a href="#analyzer" className="hidden rounded-lg border-2 border-foreground bg-background px-4 py-2 text-sm font-semibold transition hover:bg-muted sm:inline-flex">
+                <a
+                  href="#analyzer"
+                  className="hidden rounded-lg border-2 border-foreground bg-background px-4 py-2 text-sm font-semibold transition hover:bg-muted sm:inline-flex"
+                >
                   Try free
                 </a>
                 <Link
@@ -77,8 +83,9 @@ function Index() {
                 </span>
               </h1>
               <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
-                Before you swipe that card, run the numbers. T2 shows the real impact on your EMI load,
-                emergency fund and recovery time — in seconds.
+                Before you swipe that card, run the numbers. T2 shows the real
+                impact on your EMI load, emergency fund and recovery time — in
+                seconds.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
@@ -100,16 +107,28 @@ function Index() {
             <div className="relative">
               <div className="absolute -inset-4 rounded-3xl bg-primary/60 blur-2xl" />
               <div className="relative rounded-2xl border-2 border-foreground bg-foreground p-6 text-background shadow-brutal-lg">
-                <div className="font-mono text-xs font-bold tracking-widest text-primary">SCENARIO</div>
-                <div className="mt-1 font-display text-2xl font-bold">iPhone 16 Pro · ₹1,34,900</div>
+                <div className="font-mono text-xs font-bold tracking-widest text-primary">
+                  SCENARIO
+                </div>
+                <div className="mt-1 font-display text-2xl font-bold">
+                  iPhone 16 Pro · ₹1,34,900
+                </div>
                 <div className="mt-5 grid grid-cols-2 gap-3">
                   <div className="rounded-lg border border-background/20 bg-background/5 p-3">
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-background/60">EMI load</div>
-                    <div className="font-display text-2xl font-bold text-destructive">41%</div>
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-background/60">
+                      EMI load
+                    </div>
+                    <div className="font-display text-2xl font-bold text-destructive">
+                      41%
+                    </div>
                   </div>
                   <div className="rounded-lg border border-background/20 bg-background/5 p-3">
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-background/60">Cushion</div>
-                    <div className="font-display text-2xl font-bold text-destructive">1.8mo</div>
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-background/60">
+                      Cushion
+                    </div>
+                    <div className="font-display text-2xl font-bold text-destructive">
+                      1.8mo
+                    </div>
                   </div>
                 </div>
                 <div className="mt-5 rounded-lg border-2 border-destructive bg-destructive p-3 text-destructive-foreground">
@@ -127,7 +146,10 @@ function Index() {
       </section>
 
       {/* Analyzer */}
-      <section id="analyzer" className="border-b-2 border-foreground bg-muted/30">
+      <section
+        id="analyzer"
+        className="border-b-2 border-foreground bg-muted/30"
+      >
         <div className="mx-auto max-w-7xl px-6 py-20">
           <div className="mb-10 max-w-2xl">
             <div className="font-mono text-xs font-bold uppercase tracking-widest text-muted-foreground">
@@ -176,7 +198,9 @@ function Index() {
                   <f.icon className="h-6 w-6" />
                 </div>
                 <h3 className="font-display text-xl font-bold">{f.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {f.body}
+                </p>
               </div>
             ))}
           </div>
@@ -187,10 +211,12 @@ function Index() {
       <section className="bg-foreground text-background">
         <div className="mx-auto max-w-4xl px-6 py-20 text-center">
           <h2 className="font-display text-4xl font-black leading-tight sm:text-6xl">
-            One question between you and <span className="text-primary">financial freedom.</span>
+            One question between you and{" "}
+            <span className="text-primary">financial freedom.</span>
           </h2>
           <p className="mt-5 text-lg text-background/70">
-            T2 is the pause button for impulse spending. Build the habit. Skip the regret.
+            T2 is the pause button for impulse spending. Build the habit. Skip
+            the regret.
           </p>
           <a
             href="#analyzer"

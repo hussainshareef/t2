@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
 import { fetchProfile } from "@/lib/profile";
 import { analyzeMonthlyExpenses, getCurrentMonthYear } from "@/lib/expense";
 import { ExpenseInsights } from "@/components/ExpenseInsights";
-import { type MonthlyExpenseAnalysis } from "@/lib/expense";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/insights")({
@@ -14,32 +14,27 @@ export const Route = createFileRoute("/_authenticated/insights")({
 
 function InsightsPage() {
   const { user } = useAuth();
-  const [analysis, setAnalysis] = useState<MonthlyExpenseAnalysis | null>(null);
-  const [loading, setLoading] = useState(true);
   const [selectedMonth, setSelectedMonth] = useState(getCurrentMonthYear());
 
-  useEffect(() => {
-    if (!user) return;
-    loadInsights();
-  }, [user, selectedMonth]);
-
-  const loadInsights = async () => {
-    if (!user) return;
-    setLoading(true);
-    try {
-      const profile = await fetchProfile(user.id);
+  const query = useQuery({
+    queryKey: ["insights", user?.id, selectedMonth.year, selectedMonth.month],
+    queryFn: async () => {
+      const profile = await fetchProfile(user!.id);
       const monthlyIncome = profile?.monthly_salary || 0;
+      return analyzeMonthlyExpenses(
+        user!.id,
+        selectedMonth.year,
+        selectedMonth.month,
+        monthlyIncome,
+      );
+    },
+    enabled: !!user,
+  });
 
-      const data = await analyzeMonthlyExpenses(user.id, selectedMonth.year, selectedMonth.month, monthlyIncome);
-      setAnalysis(data);
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Failed to load insights");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const monthStr = new Date(selectedMonth.year, selectedMonth.month - 1).toLocaleString("default", {
+  const monthStr = new Date(
+    selectedMonth.year,
+    selectedMonth.month - 1,
+  ).toLocaleString("default", {
     month: "long",
     year: "numeric",
   });
@@ -50,7 +45,9 @@ function InsightsPage() {
         <div className="font-mono text-xs font-bold uppercase tracking-widest text-muted-foreground">
           · Analysis
         </div>
-        <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">Financial Insights</h1>
+        <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
+          Financial Insights
+        </h1>
         <p className="mt-2 text-lg text-muted-foreground">
           Your monthly spending analysis and personalized financial advice.
         </p>
@@ -61,17 +58,25 @@ function InsightsPage() {
         <button
           onClick={() => {
             const prev = new Date(selectedMonth.year, selectedMonth.month - 2);
-            setSelectedMonth({ year: prev.getFullYear(), month: prev.getMonth() + 1 });
+            setSelectedMonth({
+              year: prev.getFullYear(),
+              month: prev.getMonth() + 1,
+            });
           }}
           className="px-4 py-2 rounded-lg border-2 border-foreground bg-muted hover:bg-muted/80 transition"
         >
           ← Prev
         </button>
-        <span className="font-display text-lg font-bold min-w-[150px] text-center">{monthStr}</span>
+        <span className="font-display text-lg font-bold min-w-[150px] text-center">
+          {monthStr}
+        </span>
         <button
           onClick={() => {
             const next = new Date(selectedMonth.year, selectedMonth.month);
-            setSelectedMonth({ year: next.getFullYear(), month: next.getMonth() + 1 });
+            setSelectedMonth({
+              year: next.getFullYear(),
+              month: next.getMonth() + 1,
+            });
           }}
           className="px-4 py-2 rounded-lg border-2 border-foreground bg-muted hover:bg-muted/80 transition"
         >
@@ -79,10 +84,10 @@ function InsightsPage() {
         </button>
       </div>
 
-      {loading ? (
+      {query.isLoading ? (
         <div className="text-sm text-muted-foreground">Loading insights…</div>
-      ) : analysis ? (
-        <ExpenseInsights analysis={analysis} />
+      ) : query.data ? (
+        <ExpenseInsights analysis={query.data} />
       ) : (
         <div className="rounded-2xl border-2 border-dashed border-foreground/30 bg-muted/30 p-10 text-center">
           <h3 className="font-display text-lg font-bold">No data yet</h3>

@@ -1,1 +1,9 @@
 node_modules
+.env.local
+.env
+*.local
+dist
+.output
+.vinxi
+.wrangler
+.claude/scheduled_tasks.json

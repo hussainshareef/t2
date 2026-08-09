@@ -1,6 +1,13 @@
 import { useState, type ReactNode } from "react";
 import { analyze, fmt, type AnalysisInput, type Analysis } from "@/lib/finance";
-import { ArrowRight, Wallet, AlertTriangle, CheckCircle2, XCircle, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  Wallet,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Sparkles,
+} from "lucide-react";
 
 const defaultInput: AnalysisInput = {
   salary: 80000,
@@ -44,13 +51,14 @@ export function PurchaseAnalyzerForm({
   const [input, setInput] = useState<AnalysisInput>(initial);
 
   const update = (k: keyof AnalysisInput, v: number | string) => {
-    const numValue = typeof v === "string" && k === "fundingMode" ? v : Number(v);
-    
+    const numValue =
+      typeof v === "string" && k === "fundingMode" ? v : Number(v);
+
     // Validation: ensure numbers are non-negative
     if (typeof numValue === "number" && numValue < 0) {
       return; // Ignore negative values
     }
-    
+
     setInput((s) => ({ ...s, [k]: numValue }) as AnalysisInput);
   };
 
@@ -62,16 +70,36 @@ export function PurchaseAnalyzerForm({
             <Wallet className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="font-display text-xl font-bold">Your money snapshot</h3>
-            <p className="text-sm text-muted-foreground">All values monthly, in ₹</p>
+            <h3 className="font-display text-xl font-bold">
+              Your money snapshot
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              All values monthly, in ₹
+            </p>
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          <Field label="Monthly salary" value={input.salary} onChange={(v) => update("salary", v)} />
-          <Field label="Monthly expenses" value={input.expenses} onChange={(v) => update("expenses", v)} />
-          <Field label="Existing EMIs" value={input.emi} onChange={(v) => update("emi", v)} />
-          <Field label="Total savings" value={input.savings} onChange={(v) => update("savings", v)} />
+          <Field
+            label="Monthly salary"
+            value={input.salary}
+            onChange={(v) => update("salary", v)}
+          />
+          <Field
+            label="Monthly expenses"
+            value={input.expenses}
+            onChange={(v) => update("expenses", v)}
+          />
+          <Field
+            label="Existing EMIs"
+            value={input.emi}
+            onChange={(v) => update("emi", v)}
+          />
+          <Field
+            label="Total savings"
+            value={input.savings}
+            onChange={(v) => update("savings", v)}
+          />
         </div>
 
         <div className="my-6 h-px bg-foreground/15" />
@@ -81,13 +109,21 @@ export function PurchaseAnalyzerForm({
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="font-display text-xl font-bold">The thing you want</h3>
-            <p className="text-sm text-muted-foreground">Price + how you'd pay</p>
+            <h3 className="font-display text-xl font-bold">
+              The thing you want
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              Price + how you'd pay
+            </p>
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          <Field label="Price" value={input.price} onChange={(v) => update("price", v)} />
+          <Field
+            label="Price"
+            value={input.price}
+            onChange={(v) => update("price", v)}
+          />
           <div>
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Funding
@@ -98,7 +134,9 @@ export function PurchaseAnalyzerForm({
                   key={m}
                   onClick={() => setInput((s) => ({ ...s, fundingMode: m }))}
                   className={`px-3 py-2.5 text-sm font-semibold transition ${
-                    input.fundingMode === m ? "bg-foreground text-background" : "bg-card hover:bg-muted"
+                    input.fundingMode === m
+                      ? "bg-foreground text-background"
+                      : "bg-card hover:bg-muted"
                   }`}
                 >
                   {m === "savings" ? "Savings" : "New EMI"}
@@ -156,16 +194,25 @@ function Field({
   );
 }
 
-function ResultPanel({ result, price }: { result: Analysis | null; price: number }) {
+function ResultPanel({
+  result,
+  price,
+}: {
+  result: Analysis | null;
+  price: number;
+}) {
   if (!result) {
     return (
       <div className="flex min-h-[400px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-foreground/30 bg-muted/40 p-10 text-center">
         <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border-2 border-foreground bg-primary">
           <Sparkles className="h-6 w-6" />
         </div>
-        <h3 className="font-display text-xl font-bold">Your verdict appears here</h3>
+        <h3 className="font-display text-xl font-bold">
+          Your verdict appears here
+        </h3>
         <p className="mt-2 max-w-xs text-sm text-muted-foreground">
-          Fill in the numbers and hit the button. T2 runs the math your gut won't.
+          Fill in the numbers and hit the button. T2 runs the math your gut
+          won't.
         </p>
       </div>
     );
@@ -175,17 +222,27 @@ function ResultPanel({ result, price }: { result: Analysis | null; price: number
     result.verdict === "go"
       ? { bg: "bg-success", icon: CheckCircle2, label: "GO" }
       : result.verdict === "caution"
-      ? { bg: "bg-warning", icon: AlertTriangle, label: "PAUSE" }
-      : { bg: "bg-destructive text-destructive-foreground", icon: XCircle, label: "STOP" };
+        ? { bg: "bg-warning", icon: AlertTriangle, label: "PAUSE" }
+        : {
+            bg: "bg-destructive text-destructive-foreground",
+            icon: XCircle,
+            label: "STOP",
+          };
   const Icon = tone.icon;
 
   return (
     <div className="rounded-2xl border-2 border-foreground bg-foreground p-6 text-background shadow-brutal sm:p-8">
-      <div className={`mb-6 flex items-center gap-3 rounded-xl border-2 border-foreground ${tone.bg} p-4 text-foreground`}>
+      <div
+        className={`mb-6 flex items-center gap-3 rounded-xl border-2 border-foreground ${tone.bg} p-4 text-foreground`}
+      >
         <Icon className="h-8 w-8" />
         <div>
-          <div className="font-mono text-xs font-bold tracking-widest opacity-70">VERDICT · {tone.label}</div>
-          <div className="font-display text-xl font-bold leading-tight">{result.headline}</div>
+          <div className="font-mono text-xs font-bold tracking-widest opacity-70">
+            VERDICT · {tone.label}
+          </div>
+          <div className="font-display text-xl font-bold leading-tight">
+            {result.headline}
+          </div>
         </div>
       </div>
 
@@ -205,7 +262,9 @@ function ResultPanel({ result, price }: { result: Analysis | null; price: number
       </div>
 
       <div className="mt-4 rounded-xl border border-background/20 bg-background/5 p-4">
-        <div className="font-mono text-xs font-bold tracking-widest text-primary">RECOVERY</div>
+        <div className="font-mono text-xs font-bold tracking-widest text-primary">
+          RECOVERY
+        </div>
         <div className="mt-1 font-display text-lg font-bold">
           {isFinite(result.monthsToRecover)
             ? `~${Math.ceil(result.monthsToRecover)} months to rebuild ${fmt(price)}`
@@ -214,10 +273,15 @@ function ResultPanel({ result, price }: { result: Analysis | null; price: number
       </div>
 
       <div className="mt-5">
-        <div className="mb-2 font-mono text-xs font-bold tracking-widest text-primary">COACH NOTES</div>
+        <div className="mb-2 font-mono text-xs font-bold tracking-widest text-primary">
+          COACH NOTES
+        </div>
         <ul className="space-y-2">
           {result.coachNotes.map((n, i) => (
-            <li key={i} className="flex gap-2 text-sm leading-relaxed text-background/90">
+            <li
+              key={i}
+              className="flex gap-2 text-sm leading-relaxed text-background/90"
+            >
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
               <span>{n}</span>
             </li>
@@ -241,11 +305,17 @@ function Metric({
 }) {
   return (
     <div className="rounded-xl border border-background/20 bg-background/5 p-4">
-      <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-background/60">{label}</div>
+      <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-background/60">
+        {label}
+      </div>
       <div className="mt-1 flex items-baseline gap-2">
-        <span className="font-mono text-sm text-background/50 line-through">{before}</span>
+        <span className="font-mono text-sm text-background/50 line-through">
+          {before}
+        </span>
         <ArrowRight className="h-3 w-3 text-background/40" />
-        <span className={`font-display text-2xl font-bold ${warn ? "text-destructive" : "text-primary"}`}>
+        <span
+          className={`font-display text-2xl font-bold ${warn ? "text-destructive" : "text-primary"}`}
+        >
           {after}
         </span>
       </div>

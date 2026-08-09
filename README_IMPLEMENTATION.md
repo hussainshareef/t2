@@ -5,6 +5,7 @@
 Start here and choose your path:
 
 ### 🚀 **Quick Path** (20 minutes)
+
 1. **[DEPLOYMENT_STEPS.md](./DEPLOYMENT_STEPS.md)** - Step-by-step deployment
    - Phase 1: Database setup (5 min)
    - Phase 2: Code verification (5 min)
@@ -12,6 +13,7 @@ Start here and choose your path:
    - Phase 4: Feature testing (15 min)
 
 ### 📖 **Learning Path** (30 minutes)
+
 1. **[QUICK_START.md](./QUICK_START.md)** - High-level overview
    - What you now have
    - File summary
@@ -25,6 +27,7 @@ Start here and choose your path:
    - File organization
 
 ### ✅ **Testing Path** (45 minutes)
+
 1. **[VERIFICATION_CHECKLIST.md](./VERIFICATION_CHECKLIST.md)** - Comprehensive testing
    - Pre-deployment checks
    - 10 manual test cases
@@ -32,6 +35,7 @@ Start here and choose your path:
    - Troubleshooting
 
 ### 📋 **Reference Path**
+
 1. **[COMPLETE_SUMMARY.md](./COMPLETE_SUMMARY.md)** - Technical details
    - What was built
    - All changes made
@@ -43,6 +47,7 @@ Start here and choose your path:
 ## 🎯 TL;DR (2 minutes)
 
 ### What Changed
+
 - ✅ Added monthly expense tracking
 - ✅ Added budget management
 - ✅ Added financial insights
@@ -52,12 +57,14 @@ Start here and choose your path:
 - ✅ Added input validation
 
 ### What to Do
+
 1. Run database migration (SQL file in Supabase)
 2. Start dev server: `npm run dev`
 3. Test with VERIFICATION_CHECKLIST.md
 4. Deploy when ready
 
 ### Files to Check
+
 - Database: `supabase/migrations/20260526100000_add_expense_tracking.sql`
 - Logic: `src/lib/expense.ts`
 - UI: `src/components/Expense*.tsx`
@@ -67,29 +74,31 @@ Start here and choose your path:
 
 ## 📊 Implementation Stats
 
-| Metric | Value |
-|--------|-------|
-| **New Files** | 8 |
-| **Modified Files** | 3 |
-| **New Routes** | 3 |
-| **New Components** | 3 |
-| **New Library Functions** | 15+ |
-| **Database Tables** | 3 |
-| **Documentation Pages** | 5 |
-| **Lines of Code** | ~3,500 |
-| **Bugs Fixed** | 1 critical |
+| Metric                    | Value      |
+| ------------------------- | ---------- |
+| **New Files**             | 8          |
+| **Modified Files**        | 3          |
+| **New Routes**            | 3          |
+| **New Components**        | 3          |
+| **New Library Functions** | 15+        |
+| **Database Tables**       | 3          |
+| **Documentation Pages**   | 5          |
+| **Lines of Code**         | ~3,500     |
+| **Bugs Fixed**            | 1 critical |
 
 ---
 
 ## ✨ New Features
 
 ### 1. Expense Tracking (`/expenses`)
+
 - Add expenses with date, category, amount
 - View monthly transaction list
 - Delete transactions
 - Month selector for historical data
 
 ### 2. Categories (`/categories`)
+
 - Manage expense categories
 - Set monthly budgets
 - Choose colors for organization
@@ -97,6 +106,7 @@ Start here and choose your path:
 - 10 default categories auto-created
 
 ### 3. Financial Insights (`/insights`)
+
 - Health score (0-100)
 - Savings rate calculation
 - Category breakdown with progress bars
@@ -109,16 +119,19 @@ Start here and choose your path:
 ## 🔐 Security Improvements
 
 ✅ **Fixed Critical Bug**
+
 - history.tsx was showing ALL users' decisions
 - Now only shows current user's decisions
 - Added `.eq("user_id", user.id)` filter
 
 ✅ **RLS Policies**
+
 - All new tables have row-level security
 - Users isolated at database level
 - Cannot bypass with direct SQL
 
 ✅ **Input Validation**
+
 - Negative amounts rejected
 - Non-existent categories rejected
 - Type-safe with TypeScript
@@ -177,17 +190,20 @@ npm run dev
 ## 🚀 Deployment Checklist
 
 ### Before Running
+
 - [ ] Database migration executed
 - [ ] Files in correct locations
 - [ ] `npm run build` passes
 - [ ] `npm run lint` passes
 
 ### Before Testing
+
 - [ ] Signed in with Google
 - [ ] Profile has monthly_salary set
 - [ ] Categories visible in dropdown
 
 ### Before Production
+
 - [ ] All 10 tests pass
 - [ ] User data isolation verified
 - [ ] No console errors
@@ -243,20 +259,24 @@ See **VERIFICATION_CHECKLIST.md** for detailed troubleshooting
 ## 📚 Where to Start
 
 ### For Developers
+
 → Read **IMPLEMENTATION_GUIDE.md**
 → Check **src/lib/expense.ts** for logic
-→ Review **src/components/*.tsx** for UI
+→ Review **src/components/\*.tsx** for UI
 
 ### For Testing
+
 → Follow **VERIFICATION_CHECKLIST.md**
 → Run 10 manual tests
 → Check edge cases
 
 ### For Deployment
+
 → Follow **DEPLOYMENT_STEPS.md**
 → Phase 1-6 step-by-step
 
 ### For Maintenance
+
 → Read **COMPLETE_SUMMARY.md**
 → Understand data flows
 → Know security model

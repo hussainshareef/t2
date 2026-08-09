@@ -1,0 +1,39 @@
+# =============================================================================
+# T2 (Think Twice) — Docker Compose (development)
+#
+# Runs the Vite dev server with SSR support and hot-reload via volume mounts.
+# Use this for local development instead of the production compose file.
+#
+# Usage:
+#   docker compose -f docker-compose.dev.yml up -d
+#   open http://localhost:5173
+# =============================================================================
+
+services:
+
+  # ---- T2 Frontend App (Vite dev server with SSR) -------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: deps
+    ports:
+      # The Vite dev server (configured by @lovable.dev/vite-tanstack-config)
+      # binds to port 8080 inside the container.  We expose it on 5173.
+      - "5173:8080"
+    environment:
+      # Client-side (browser) — uses the Supabase URL from the env file
+      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL:-https://hbgkiqxrssbqryagdwly.supabase.co}
+      - VITE_SUPABASE_PUBLISHABLE_KEY=${VITE_SUPABASE_PUBLISHABLE_KEY}
+      # Server-side (SSR) — TanStack Start reads these from process.env
+      - SUPABASE_URL=${SUPABASE_URL:-https://hbgkiqxrssbqryagdwly.supabase.co}
+      - SUPABASE_PUBLISHABLE_KEY=${SUPABASE_PUBLISHABLE_KEY}
+    volumes:
+      # Mount the source for hot-reload during development
+      - ./src:/app/src
+      - ./package.json:/app/package.json
+      - ./vite.config.ts:/app/vite.config.ts
+      - ./tsconfig.json:/app/tsconfig.json
+    # Keep the container running and restart on crash
+    restart: unless-stopped
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
